@@ -1,0 +1,30 @@
+type Client @table {
+  name: String!
+  email: String
+  phone: String
+  address: String
+}
+
+type Invoice @table {
+  client: Client
+  invoiceNumber: String!
+  amountDue: Float!
+  issueDate: Date!
+  dueDate: Date!
+  status: String!
+  description: String
+}
+
+type Payment @table {
+  client: Client
+  paymentDate: Date!
+  amountReceived: Float!
+  paymentMethod: String
+  referenceNumber: String
+}
+
+type InvoicePayment @table(key: ["invoice", "payment"]) {
+  invoice: Invoice!
+  payment: Payment!
+  amountApplied: Float!
+}
